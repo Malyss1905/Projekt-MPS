@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="description" content="Odhadni maximální tepovou frekvenci a tréninkové tepové zóny podle věku.">
+    <title>Tepové zóny – SportCalc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body id="top">
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="SportCalc – úvodní stránka">
+            <span class="brand-icon" aria-hidden="true">S</span>
+            <span>sport<span class="brand-accent">calc</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Hlavní navigace">
+            <a href="index.html#kalkulacky">Kalkulačky</a>
+            <a href="index.html#jak-to-funguje">Jak to funguje</a>
+        </nav>
+        <div class="header-actions">
+            <a class="header-link" href="index.html#kalkulacky">Všechny kalkulačky <span aria-hidden="true">↗</span></a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Zapnout noční režim" title="Zapnout noční režim" aria-pressed="false">
+                <span aria-hidden="true">☾</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="calculator-section calc-page">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">02 / TRÉNINK</p>
+                    <h2>Tepové zóny</h2>
+                </div>
+                <p class="section-intro">Zadej věk a zjisti<br>orientační intenzitu tréninku.</p>
+            </div>
+            <div class="calculator-grid">
+                <article class="calculator-card heart-card">
+                    <div class="card-heading">
+                        <span class="calculator-icon heart-icon" aria-hidden="true">♡</span>
+                        <span class="card-number">HEART RATE ZONES</span>
+                    </div>
+                    <h3>Spočet tepových zón</h3>
+                    <p class="card-description">Odhad maximálního tepu a pěti intenzitních pásem.</p>
+                    <form id="heart-form" class="calculator-form">
+                        <label for="age">Věk <span>let</span></label>
+                        <div class="input-wrap">
+                            <input id="age" name="age" type="number" min="1" max="120" step="1" placeholder="např. 30" required>
+                            <span class="input-unit">let</span>
+                        </div>
+                        <button class="button button-orange" type="submit">Spočítat zóny <span aria-hidden="true">→</span></button>
+                    </form>
+                    <div class="result-box heart-result" id="heart-result" aria-live="polite">
+                        <span class="result-placeholder">Výsledek se zobrazí tady</span>
+                    </div>
+                    <p class="card-footnote">Odhad maxima: 208 − (0,7 × věk). Skutečné hodnoty se liší; pro přesné zóny se poraď s odborníkem.</p>
+                </article>
+                <div class="calc-illustration heart-illustration" aria-hidden="true">
+                    <svg viewBox="0 0 360 300" role="presentation">
+                        <circle class="art-orb" cx="181" cy="148" r="115"/>
+                        <circle class="art-orb-outline" cx="181" cy="148" r="114"/>
+                        <rect class="art-card" x="79" y="92" width="205" height="125" rx="21"/>
+                        <path class="art-gridline" d="M99 123h165M99 155h165M99 187h165M132 108v92m38-92v92m38-92v92m38-92v92"/>
+                        <path class="art-heart-line" d="M99 158h32l14-26 20 53 21-40 12 13h17l12-17 14 17h22"/>
+                        <path class="art-heart" d="M180 87c-8-10-25-4-25 9 0 15 25 29 25 29s25-14 25-29c0-13-17-19-25-9z"/>
+                        <circle class="art-dot art-dot-one" cx="98" cy="84" r="6"/>
+                        <circle class="art-dot art-dot-two" cx="263" cy="75" r="9"/>
+                        <circle class="art-dot art-dot-three" cx="290" cy="191" r="5"/>
+                        <rect class="art-label" x="111" y="231" width="137" height="42" rx="13"/>
+                        <circle class="art-pulse-dot" cx="130" cy="252" r="6"/>
+                        <path class="art-label-line" d="M145 248h84m-84 8h56"/>
+                        <path class="art-orbit-path" d="M76 229c20 17 42 25 67 26"/>
+                    </svg>
+                    <span class="art-note">NAJDI SVŮJ RYTMUS</span>
+                </div>
+            </div>
+            <a class="back-link" href="index.html#kalkulacky">← Zpět na všechny kalkulačky</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-about">
+                <a class="brand footer-brand" href="index.html"><span class="brand-icon" aria-hidden="true">S</span><span>sport<span class="brand-accent">calc</span></span></a>
+                <p>Udělej si jasno. A pak vyraž ven.</p>
+            </div>
+            <nav class="footer-nav" aria-label="Odkazy v patičce">
+                <a href="index.html#kalkulacky">Kalkulačky</a>
+                <a href="index.html#jak-to-funguje">Jak to funguje</a>
+            </nav>
+            <a class="footer-top" href="#top">Zpět nahoru <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="footer-bottom">
+            <span>© <span id="current-year"></span> SportCalc</span>
+            <span>VÝSLEDKY JSOU ORIENTAČNÍ · NASLOUCHEJ SVÉMU TĚLU</span>
+        </div>
+    </footer>
+</body>
+</html>

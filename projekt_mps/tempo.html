@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="description" content="Vypočítej průměrné běžecké tempo a rychlost ze vzdálenosti a času.">
+    <title>Běžecké tempo – SportCalc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body id="top">
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="SportCalc – úvodní stránka">
+            <span class="brand-icon" aria-hidden="true">S</span>
+            <span>sport<span class="brand-accent">calc</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Hlavní navigace">
+            <a href="index.html#kalkulacky">Kalkulačky</a>
+            <a href="index.html#jak-to-funguje">Jak to funguje</a>
+        </nav>
+        <div class="header-actions">
+            <a class="header-link" href="index.html#kalkulacky">Všechny kalkulačky <span aria-hidden="true">↗</span></a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Zapnout noční režim" title="Zapnout noční režim" aria-pressed="false">
+                <span aria-hidden="true">☾</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="calculator-section calc-page">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">03 / BĚH</p>
+                    <h2>Běžecké tempo</h2>
+                </div>
+                <p class="section-intro">Zadej vzdálenost a čas.<br>Spočítáme tempo na kilometr.</p>
+            </div>
+            <div class="calculator-grid">
+                <article class="calculator-card pace-card">
+                    <div class="card-heading">
+                        <span class="calculator-icon pace-icon" aria-hidden="true">◷</span>
+                        <span class="card-number">RUNNING PACE</span>
+                    </div>
+                    <h3>Spočet tempa</h3>
+                    <p class="card-description">Zjisti průměrné tempo ze vzdálenosti a času.</p>
+                    <form id="pace-form" class="calculator-form">
+                        <label for="distance">Vzdálenost <span>km</span></label>
+                        <div class="input-wrap">
+                            <input id="distance" name="distance" type="number" min="0.01" max="1000" step="0.01" placeholder="např. 5" required>
+                            <span class="input-unit">km</span>
+                        </div>
+                        <label for="hours">Čas <span>hh : mm : ss</span></label>
+                        <div class="time-inputs">
+                            <div class="input-wrap">
+                                <input id="hours" name="hours" type="number" min="0" max="99" step="1" placeholder="00" aria-label="Hodiny">
+                                <span class="input-unit">h</span>
+                            </div>
+                            <span class="time-separator">:</span>
+                            <div class="input-wrap">
+                                <input id="minutes" name="minutes" type="number" min="0" max="59" step="1" placeholder="30" aria-label="Minuty">
+                                <span class="input-unit">m</span>
+                            </div>
+                            <span class="time-separator">:</span>
+                            <div class="input-wrap">
+                                <input id="seconds" name="seconds" type="number" min="0" max="59" step="1" placeholder="00" aria-label="Sekundy">
+                                <span class="input-unit">s</span>
+                            </div>
+                        </div>
+                        <button class="button button-blue" type="submit">Spočítat tempo <span aria-hidden="true">→</span></button>
+                    </form>
+                    <div class="result-box" id="pace-result" aria-live="polite">
+                        <span class="result-placeholder">Výsledek se zobrazí tady</span>
+                    </div>
+                    <p class="card-footnote">Zadej čas v libovolném formátu hh:mm:ss. Tempo je průměrný čas na jeden kilometr.</p>
+                </article>
+                <div class="calc-illustration pace-illustration" aria-hidden="true">
+                    <svg viewBox="0 0 360 300" role="presentation">
+                        <circle class="art-orb" cx="184" cy="149" r="115"/>
+                        <circle class="art-orb-outline" cx="184" cy="149" r="114"/>
+                        <path class="art-track" d="M64 220c34-51 93-77 160-67 29 4 53 17 72 39"/>
+                        <path class="art-track-line" d="M79 232c34-47 83-67 139-61 27 3 49 14 68 33"/>
+                        <path class="art-track" d="M98 244c30-36 69-52 112-48 24 2 44 11 61 26"/>
+                        <circle class="art-runner-head" cx="180" cy="103" r="14"/>
+                        <path class="art-runner" d="m168 123 26 8 22 22-10 9-22-17-16-3-13 28-13-5 12-36zm25 8 9-20 20-10 6 10-16 10-6 15zm-38 39-14 20-16 5-4-10 12-6 10-20zm53-21 17 17 22 6-2 11-27-5-20-17z"/>
+                        <rect class="art-label" x="210" y="66" width="106" height="53" rx="15"/>
+                        <text class="art-pace-number" x="224" y="91">5:32</text>
+                        <text class="art-caption" x="225" y="106">MIN / KM</text>
+                        <circle class="art-accent-fill" cx="98" cy="102" r="7"/>
+                        <circle class="art-dot art-dot-two" cx="277" cy="202" r="8"/>
+                        <path class="art-accent-stroke" d="M83 171h30m-15-8 15 8-15 8"/>
+                    </svg>
+                    <span class="art-note">KAŽDÝ KILOMETR SE POČÍTÁ</span>
+                </div>
+            </div>
+            <a class="back-link" href="index.html#kalkulacky">← Zpět na všechny kalkulačky</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-about">
+                <a class="brand footer-brand" href="index.html"><span class="brand-icon" aria-hidden="true">S</span><span>sport<span class="brand-accent">calc</span></span></a>
+                <p>Udělej si jasno. A pak vyraž ven.</p>
+            </div>
+            <nav class="footer-nav" aria-label="Odkazy v patičce">
+                <a href="index.html#kalkulacky">Kalkulačky</a>
+                <a href="index.html#jak-to-funguje">Jak to funguje</a>
+            </nav>
+            <a class="footer-top" href="#top">Zpět nahoru <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="footer-bottom">
+            <span>© <span id="current-year"></span> SportCalc</span>
+            <span>VÝSLEDKY JSOU ORIENTAČNÍ · NASLOUCHEJ SVÉMU TĚLU</span>
+        </div>
+    </footer>
+</body>
+</html>

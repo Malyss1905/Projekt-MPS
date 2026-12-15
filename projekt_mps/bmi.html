@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="description" content="Spočítej si orientační BMI z výšky a hmotnosti.">
+    <title>Kalkulačka BMI – SportCalc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body id="top">
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="SportCalc – úvodní stránka">
+            <span class="brand-icon" aria-hidden="true">S</span>
+            <span>sport<span class="brand-accent">calc</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Hlavní navigace">
+            <a href="index.html#kalkulacky">Kalkulačky</a>
+            <a href="index.html#jak-to-funguje">Jak to funguje</a>
+        </nav>
+        <div class="header-actions">
+            <a class="header-link" href="index.html#kalkulacky">Všechny kalkulačky <span aria-hidden="true">↗</span></a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Zapnout noční režim" title="Zapnout noční režim" aria-pressed="false">
+                <span aria-hidden="true">☾</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="calculator-section calc-page">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / TĚLO</p>
+                    <h2>Kalkulačka BMI</h2>
+                </div>
+                <p class="section-intro">Zadej hmotnost a výšku.<br>Výsledek se zobrazí hned.</p>
+            </div>
+            <div class="calculator-grid">
+                <article class="calculator-card bmi-card">
+                    <div class="card-heading">
+                        <span class="calculator-icon bmi-icon" aria-hidden="true">⌁</span>
+                        <span class="card-number">BODY MASS INDEX</span>
+                    </div>
+                    <h3>Spočet BMI</h3>
+                    <p class="card-description">Orientační poměr hmotnosti a výšky.</p>
+                    <form id="bmi-form" class="calculator-form">
+                        <label for="weight">Hmotnost <span>kg</span></label>
+                        <div class="input-wrap">
+                            <input id="weight" name="weight" type="number" min="1" max="500" step="0.1" placeholder="např. 72" required>
+                            <span class="input-unit">kg</span>
+                        </div>
+                        <label for="height">Výška <span>cm</span></label>
+                        <div class="input-wrap">
+                            <input id="height" name="height" type="number" min="50" max="250" step="1" placeholder="např. 178" required>
+                            <span class="input-unit">cm</span>
+                        </div>
+                        <button class="button button-green" type="submit">Spočítat BMI <span aria-hidden="true">→</span></button>
+                    </form>
+                    <div class="result-box" id="bmi-result" aria-live="polite">
+                        <span class="result-placeholder">Výsledek se zobrazí tady</span>
+                    </div>
+                    <p class="card-footnote">BMI je orientační ukazatel, ne lékařská diagnóza. U dětí, dospívajících, těhotných a sportovců nemusí být vhodné.</p>
+                </article>
+                <div class="calc-illustration bmi-illustration" aria-hidden="true">
+                    <svg viewBox="0 0 360 300" role="presentation">
+                        <circle class="art-orb" cx="186" cy="145" r="115"/>
+                        <circle class="art-orb-outline" cx="186" cy="145" r="114"/>
+                        <path class="art-ground" d="M66 248c38-19 65-19 104-8 43 12 78 7 125-13v31H66z"/>
+                        <rect class="art-card" x="115" y="97" width="147" height="132" rx="22"/>
+                        <path class="art-accent-stroke" d="M152 128a36 36 0 0 1 72 0"/>
+                        <path class="art-muted-stroke" d="M159 128h58"/>
+                        <path class="art-accent-stroke" d="m187 127 17-17"/>
+                        <circle class="art-accent-fill" cx="188" cy="127" r="4"/>
+                        <path class="art-outline" d="M134 156h109M134 176h109"/>
+                        <path class="art-muted-stroke" d="M150 156v8m18-8v8m18-8v8m18-8v8m18-8v8M150 176v8m18-8v8m18-8v8m18-8v8m18-8v8"/>
+                        <circle class="art-accent-fill" cx="90" cy="105" r="22"/>
+                        <path class="art-person" d="M82 103a8 8 0 1 1 16 0 8 8 0 0 1-16 0zm-7 32c1-13 6-20 15-20s14 7 15 20h-8l-2 17h-9l-3-17z"/>
+                        <path class="art-outline" d="M89 153v24m7-24v24m-12-24-9 13m26-13 9 10"/>
+                        <rect class="art-label" x="225" y="72" width="91" height="35" rx="11"/>
+                        <circle class="art-accent-fill" cx="241" cy="89" r="5"/>
+                        <path class="art-label-line" d="M253 86h48m-48 6h32"/>
+                        <path class="art-accent-stroke" d="M91 195v24m-5-7 5 7 5-7"/>
+                        <text class="art-caption" x="77" y="237">HMOTNOST</text>
+                        <text class="art-caption" x="157" y="215">BMI</text>
+                    </svg>
+                    <span class="art-note">POMĚR, NE CELÝ PŘÍBĚH</span>
+                </div>
+            </div>
+            <a class="back-link" href="index.html#kalkulacky">← Zpět na všechny kalkulačky</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-about">
+                <a class="brand footer-brand" href="index.html"><span class="brand-icon" aria-hidden="true">S</span><span>sport<span class="brand-accent">calc</span></span></a>
+                <p>Udělej si jasno. A pak vyraž ven.</p>
+            </div>
+            <nav class="footer-nav" aria-label="Odkazy v patičce">
+                <a href="index.html#kalkulacky">Kalkulačky</a>
+                <a href="index.html#jak-to-funguje">Jak to funguje</a>
+            </nav>
+            <a class="footer-top" href="#top">Zpět nahoru <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="footer-bottom">
+            <span>© <span id="current-year"></span> SportCalc</span>
+            <span>VÝSLEDKY JSOU ORIENTAČNÍ · NASLOUCHEJ SVÉMU TĚLU</span>
+        </div>
+    </footer>
+</body>
+</html>

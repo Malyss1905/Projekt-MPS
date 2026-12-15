@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="description" content="Jednoduché sportovní kalkulačky pro BMI, tepové zóny a běžecké tempo.">
+    <title>SportCalc – sportovní kalkulačky</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body id="top">
+    <header class="site-header">
+        <a class="brand" href="#" aria-label="SportCalc – úvodní stránka">
+            <span class="brand-icon" aria-hidden="true">S</span>
+            <span>sport<span class="brand-accent">calc</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Hlavní navigace">
+            <a href="#kalkulacky">Kalkulačky</a>
+            <a href="#jak-to-funguje">Jak to funguje</a>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Zapnout noční režim" title="Zapnout noční režim" aria-pressed="false">
+                <span aria-hidden="true">☾</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> VÝKON ZAČÍNÁ PŘEHLEDEM</p>
+                <h1>Trénuj chytře.<br><span class="text-green">Poznej svoje</span><br>čísla.</h1>
+                <p class="hero-description">Pár údajů, užitečný přehled. Spočítej si BMI, tepové zóny nebo běžecké tempo a měj svůj trénink víc pod kontrolou. Každý výsledek ti pomůže lépe porozumět pohybu — bez složitých tabulek a zbytečného počítání.</p>
+                <div class="hero-note"><span class="note-icon" aria-hidden="true">✳</span> Jednoduše, zdarma a bez registrace</div>
+            </div>
+            <div class="hero-visual" aria-label="Ilustrační statistiky sportovce">
+                <div class="visual-orbit orbit-one"></div>
+                <div class="visual-orbit orbit-two"></div>
+                <div class="visual-center">
+                    <span class="pulse-icon" aria-hidden="true">♥</span>
+                    <span class="visual-number">142</span>
+                    <span class="visual-label">TEPŮ / MIN</span>
+                </div>
+                <div class="floating-card card-top">
+                    <span class="floating-icon green-icon" aria-hidden="true">↗</span>
+                    <span><strong>Tempo</strong><small>5:32 / km</small></span>
+                </div>
+                <div class="floating-card card-bottom">
+                    <span class="floating-icon orange-icon" aria-hidden="true">◉</span>
+                    <span><strong>Ve své zóně</strong><small>Ideální intenzita</small></span>
+                </div>
+                <span class="visual-caption">VAŠE DATA. VAŠE TEMPO.</span>
+            </div>
+        </section>
+
+        <section class="calculator-section" id="kalkulacky">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MALÉ ČÍSLOVÁNÍ, VELKÝ PŘEHLED</p>
+                    <h2>Vyber si kalkulačku</h2>
+                </div>
+                <p class="section-intro">Každá má svou vlastní stránku.<br>Výsledek uvidíš hned.</p>
+            </div>
+
+            <div class="calculator-grid">
+                <article class="tool-card bmi-card">
+                    <div class="card-heading">
+                        <span class="calculator-icon bmi-icon" aria-hidden="true">⌁</span>
+                        <span class="card-number">01 / TĚLO</span>
+                    </div>
+                    <h3>Kalkulačka BMI</h3>
+                    <p class="card-description">Orientační poměr hmotnosti a výšky.</p>
+                    <div class="card-art bmi-illustration" aria-hidden="true">
+                        <svg viewBox="0 0 360 300" role="presentation">
+                            <circle class="art-orb" cx="186" cy="145" r="115"/>
+                            <circle class="art-orb-outline" cx="186" cy="145" r="114"/>
+                            <path class="art-ground" d="M66 248c38-19 65-19 104-8 43 12 78 7 125-13v31H66z"/>
+                            <rect class="art-card" x="115" y="97" width="147" height="132" rx="22"/>
+                            <path class="art-accent-stroke" d="M152 128a36 36 0 0 1 72 0"/>
+                            <path class="art-muted-stroke" d="M159 128h58"/>
+                            <path class="art-accent-stroke" d="m187 127 17-17"/>
+                            <circle class="art-accent-fill" cx="188" cy="127" r="4"/>
+                            <path class="art-outline" d="M134 156h109M134 176h109"/>
+                            <path class="art-muted-stroke" d="M150 156v8m18-8v8m18-8v8m18-8v8m18-8v8M150 176v8m18-8v8m18-8v8m18-8v8m18-8v8"/>
+                            <circle class="art-accent-fill" cx="90" cy="105" r="22"/>
+                            <path class="art-person" d="M82 103a8 8 0 1 1 16 0 8 8 0 0 1-16 0zm-7 32c1-13 6-20 15-20s14 7 15 20h-8l-2 17h-9l-3-17z"/>
+                            <path class="art-outline" d="M89 153v24m7-24v24m-12-24-9 13m26-13 9 10"/>
+                            <rect class="art-label" x="225" y="72" width="91" height="35" rx="11"/>
+                            <circle class="art-accent-fill" cx="241" cy="89" r="5"/>
+                            <path class="art-label-line" d="M253 86h48m-48 6h32"/>
+                            <path class="art-accent-stroke" d="M91 195v24m-5-7 5 7 5-7"/>
+                            <text class="art-caption" x="77" y="237">HMOTNOST</text>
+                            <text class="art-caption" x="157" y="215">BMI</text>
+                        </svg>
+                    </div>
+                    <a class="button button-green" href="bmi.html">Otevřít kalkulačku <span aria-hidden="true">→</span></a>
+                </article>
+
+                <article class="tool-card heart-card">
+                    <div class="card-heading">
+                        <span class="calculator-icon heart-icon" aria-hidden="true">♡</span>
+                        <span class="card-number">02 / TRÉNINK</span>
+                    </div>
+                    <h3>Tepové zóny</h3>
+                    <p class="card-description">Odhadni maximální tep a zóny podle věku.</p>
+                    <div class="card-art heart-illustration" aria-hidden="true">
+                        <svg viewBox="0 0 360 300" role="presentation">
+                            <circle class="art-orb" cx="181" cy="148" r="115"/>
+                            <circle class="art-orb-outline" cx="181" cy="148" r="114"/>
+                            <rect class="art-card" x="79" y="92" width="205" height="125" rx="21"/>
+                            <path class="art-gridline" d="M99 123h165M99 155h165M99 187h165M132 108v92m38-92v92m38-92v92m38-92v92"/>
+                            <path class="art-heart-line" d="M99 158h32l14-26 20 53 21-40 12 13h17l12-17 14 17h22"/>
+                            <path class="art-heart" d="M180 87c-8-10-25-4-25 9 0 15 25 29 25 29s25-14 25-29c0-13-17-19-25-9z"/>
+                            <circle class="art-dot art-dot-one" cx="98" cy="84" r="6"/>
+                            <circle class="art-dot art-dot-two" cx="263" cy="75" r="9"/>
+                            <circle class="art-dot art-dot-three" cx="290" cy="191" r="5"/>
+                            <rect class="art-label" x="111" y="231" width="137" height="42" rx="13"/>
+                            <circle class="art-pulse-dot" cx="130" cy="252" r="6"/>
+                            <path class="art-label-line" d="M145 248h84m-84 8h56"/>
+                            <path class="art-orbit-path" d="M76 229c20 17 42 25 67 26"/>
+                        </svg>
+                    </div>
+                    <a class="button button-orange" href="tepovka.html">Otevřít kalkulačku <span aria-hidden="true">→</span></a>
+                </article>
+
+                <article class="tool-card pace-card">
+                    <div class="card-heading">
+                        <span class="calculator-icon pace-icon" aria-hidden="true">◷</span>
+                        <span class="card-number">03 / BĚH</span>
+                    </div>
+                    <h3>Běžecké tempo</h3>
+                    <p class="card-description">Zjisti průměrné tempo ze vzdálenosti a času.</p>
+                    <div class="card-art pace-illustration" aria-hidden="true">
+                        <svg viewBox="0 0 360 300" role="presentation">
+                            <circle class="art-orb" cx="184" cy="149" r="115"/>
+                            <circle class="art-orb-outline" cx="184" cy="149" r="114"/>
+                            <path class="art-track" d="M64 220c34-51 93-77 160-67 29 4 53 17 72 39"/>
+                            <path class="art-track-line" d="M79 232c34-47 83-67 139-61 27 3 49 14 68 33"/>
+                            <path class="art-track" d="M98 244c30-36 69-52 112-48 24 2 44 11 61 26"/>
+                            <circle class="art-runner-head" cx="180" cy="103" r="14"/>
+                            <path class="art-runner" d="m168 123 26 8 22 22-10 9-22-17-16-3-13 28-13-5 12-36zm25 8 9-20 20-10 6 10-16 10-6 15zm-38 39-14 20-16 5-4-10 12-6 10-20zm53-21 17 17 22 6-2 11-27-5-20-17z"/>
+                            <rect class="art-label" x="210" y="66" width="106" height="53" rx="15"/>
+                            <text class="art-pace-number" x="224" y="91">5:32</text>
+                            <text class="art-caption" x="225" y="106">MIN / KM</text>
+                            <circle class="art-accent-fill" cx="98" cy="102" r="7"/>
+                            <circle class="art-dot art-dot-two" cx="277" cy="202" r="8"/>
+                            <path class="art-accent-stroke" d="M83 171h30m-15-8 15 8-15 8"/>
+                        </svg>
+                    </div>
+                    <a class="button button-blue" href="tempo.html">Otevřít kalkulačku <span aria-hidden="true">→</span></a>
+                </article>
+            </div>
+        </section>
+
+        <section class="guide-section" aria-labelledby="guide-title">
+            <div class="guide-heading">
+                <p class="eyebrow">MALÉ VYSVĚTLENÍ, LEPŠÍ PŘEHLED</p>
+                <h2 id="guide-title">Co ti výsledky prozradí?</h2>
+                <p>Každá kalkulačka se dívá na jinou část tréninku. Výsledek ber jako začátek orientace, ne jako jediné měřítko svého zdraví nebo výkonu.</p>
+            </div>
+            <div class="guide-grid">
+                <article class="guide-item">
+                    <span class="guide-number">01 / TĚLO</span>
+                    <h3>BMI jako základní orientace</h3>
+                    <p>BMI porovná hmotnost s výškou. Nerozlišuje ale svaly, stavbu těla ani rozložení tuku, proto nemusí dobře vystihnout každého. Vnímej ho jako jeden z ukazatelů, ne jako známku zdraví.</p>
+                </article>
+                <article class="guide-item">
+                    <span class="guide-number">02 / INTENZITA</span>
+                    <h3>Tepové zóny pro trénink</h3>
+                    <p>Zóny vycházejí z odhadu maximální tepové frekvence podle věku. Skutečné hodnoty se mezi lidmi liší a ovlivňuje je také únava, stres nebo zdravotní stav. Začni zlehka a sleduj, jak se cítíš.</p>
+                </article>
+                <article class="guide-item">
+                    <span class="guide-number">03 / BĚH</span>
+                    <h3>Tempo pomůže plánovat trasu</h3>
+                    <p>Průměrné tempo ukáže čas na kilometr a doplní ho o orientační rychlost. Terén, počasí i profil trasy mohou výsledek změnit, takže není potřeba držet stejné tempo za každých podmínek.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="info-section" id="jak-to-funguje">
+            <div class="info-mark" aria-hidden="true">✳</div>
+            <div>
+                <p class="eyebrow">MĚJ ČÍSLA V KONTEXTU</p>
+                <h2>Čísla jsou kompas,<br>ne cíl.</h2>
+            </div>
+            <p class="info-description">Každé tělo je jiné. Výsledky kalkulaček ber jako orientační pomůcku při plánování pohybu, ne jako náhradu odborného doporučení. Naslouchej svému tělu a užij si cestu.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-about">
+                <a class="brand footer-brand" href="#top"><span class="brand-icon" aria-hidden="true">S</span><span>sport<span class="brand-accent">calc</span></span></a>
+                <p>Udělej si jasno. A pak vyraž ven.</p>
+            </div>
+            <nav class="footer-nav" aria-label="Odkazy v patičce">
+                <a href="#kalkulacky">Kalkulačky</a>
+                <a href="#jak-to-funguje">Jak to funguje</a>
+            </nav>
+            <a class="footer-top" href="#top">Zpět nahoru <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="footer-bottom">
+            <span>© <span id="current-year"></span> SportCalc</span>
+            <span>VÝSLEDKY JSOU ORIENTAČNÍ · NASLOUCHEJ SVÉMU TĚLU</span>
+        </div>
+    </footer>
+</body>
+</html>
